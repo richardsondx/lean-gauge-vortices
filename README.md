@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 
-Abelian Higgs vortices on the plane, in Lean: the Bogomolny identity, flux quantization, and the energy bound. The library states the bench task lean-abelian-higgs-vortices, the critical-coupling Abelian Higgs (Ginzburg-Landau) model on the plane. It proves the Bogomolny identities, flux quantization, and the energy bound E >= 2 * pi * |N| on a recorded admissible class. Lean checks every theorem.
+Abelian Higgs vortices on the plane, in Lean: the Bogomolny identity, flux quantization, and the energy bound. The library states the bench task lean-abelian-higgs-vortices, the critical-coupling Abelian Higgs (Ginzburg-Landau) model on the plane. It proves the Bogomolny identities and the energy bound E >= 2 * pi * |N| on a recorded admissible class. Flux quantization is a class property held in AdmissibleField, and the theorem returns it. Lean checks every theorem.
 
 ## Part of Physics in Lean
 
@@ -33,15 +33,15 @@ Six named theorems, all inside the axiom allowlist. Each one depends on exactly 
 
 - `bogomolny_kinetic_identity` in [lean/GaugeVortices.lean](lean/GaugeVortices.lean): the pointwise Bogomolny split of |D1 phi|^2 + |D2 phi|^2.
 - `bogomolny_magnetic_identity` in [lean/GaugeVortices.lean](lean/GaugeVortices.lean): the critical-coupling split of the magnetic and potential terms.
-- `flux_quantization` in [lean/GaugeVortices.lean](lean/GaugeVortices.lean): an admissible field has flux = 2 * pi * N.
+- `flux_quantization` in [lean/GaugeVortices.lean](lean/GaugeVortices.lean): an admissible field has flux = 2 * pi * N. This theorem returns the class property held in AdmissibleField.
 - `energy_bound` in [lean/GaugeVortices.lean](lean/GaugeVortices.lean): every admissible field has E >= 2 * pi * |N|.
 - `solution_energy` in [lean/GaugeVortices.lean](lean/GaugeVortices.lean): a Bogomolny solution meets the bound with equality.
-- `summary_uniqueness` in [lean/GaugeVortices.lean](lean/GaugeVortices.lean): two Bogomolny solutions with the same degree have the same energy.
+- `summary_uniqueness` in [lean/GaugeVortices.lean](lean/GaugeVortices.lean): two Bogomolny solutions with the same degree have the same energy. GaugeEquiv compares degree and energy only.
 
 Two statements sit in the same file, stated and not proved:
 
-- `RadialDegreeOneExists`: a smooth radial degree-one vortex exists.
-- `TaubesStatement`: a Bogomolny solution exists for each total degree N.
+- `RadialDegreeOneExists`: in recorded summary form at the level of the summary numbers, a record with degree 1 and a vanishing square part. The field-level content, a smooth radial degree-one vortex field, is gap G3.
+- `TaubesStatement`: in recorded summary form at the level of the summary numbers, a record exists for each total degree N, counted as a zero-set count. The field-level content, a smooth solution field with a named zero set and multiplicities, is gap G4.
 
 Lean exits 0, no sorry, no admit.
 
@@ -49,17 +49,17 @@ Lean exits 0, no sorry, no admit.
 
 - The admissible class: energy, two square integrals, and flux, with the two decomposition identities and flux quantization recorded.
 - The Bogomolny kinetic and magnetic identities.
-- Flux quantization.
+- Flux quantization, held as a class property in AdmissibleField and returned by the theorem.
 - The energy bound, and the equality case for Bogomolny solutions.
-- Degree and energy uniqueness at summary level.
-- Lean statements of radial existence and the Taubes theorem.
+- Degree and energy uniqueness at summary level. GaugeEquiv compares degree and energy only.
+- Lean statements, in recorded summary form at the level of the summary numbers, of radial existence and the Taubes theorem. The field-level content is gaps G3 and G4.
 
 ## What this project does not claim
 
 - It does not solve the OpenRSI bench task.
 - It does not prove the existence of any smooth vortex field.
 - It does not prove Taubes's theorem at field level.
-- Uniqueness here covers degree and energy only. Field-level uniqueness up to gauge is gap G5.
+- Uniqueness here covers degree and energy only. GaugeEquiv compares degree and energy only. Field-level uniqueness up to gauge is gap G5.
 - The step from a smooth field to the recorded admissible numbers is gap G1.
 
 Those items stay open. See [GAP.md](GAP.md).

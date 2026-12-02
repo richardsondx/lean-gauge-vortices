@@ -20,8 +20,11 @@ Higgs (Ginzburg-Landau) model on the plane:
 6. Taubes's theorem: any finite set of zeros with multiplicities is
    realized by a solution, unique up to gauge.
 
-This file proves statements 1 and 3, proves statement 2 and the
-summary form of statement 4, and states statements 5 and 6.
+This file proves statements 1 and 3 and the summary form of
+statement 4. Statement 2 is not proved here: flux quantization is
+held as a class property in `AdmissibleField`, and the theorem
+`flux_quantization` returns that property. This file states
+statements 5 and 6 in recorded summary form only.
 It does not prove statements 5 or 6. GAP.md names each gap.
 
 ## How the admissible class works
@@ -85,8 +88,11 @@ structure AdmissibleField where
   /-- Energy splits as the minus squares minus the flux. -/
   decomp_minus : energy = squareMinus - flux
 
-/-- Statement 2, flux quantization. An admissible field has
-flux = 2 * pi * N with N an integer. -/
+/-- Statement 2, flux quantization, as a class property. An
+admissible field has flux = 2 * pi * N with N an integer. This
+theorem returns the `flux_quantized` property held in
+`AdmissibleField`; it does not prove flux quantization for a
+smooth field. That field-level step is GAP item G2. -/
 theorem flux_quantization (f : AdmissibleField) :
     f.flux = 2 * Real.pi * (f.degree : ℝ) :=
   f.flux_quantized
@@ -131,15 +137,21 @@ theorem solution_energy (f : AdmissibleField) (hf : IsBogomolnySolution f) :
     rw [habs, h1, hsq]
     ring
 
-/-- Gauge equivalence at the level of summary data: same degree and
-same energy. Field-level gauge equivalence is GAP item G5. -/
+/-- Gauge equivalence at the level of summary data. `GaugeEquiv`
+compares degree and energy only: it checks `f.degree = g.degree`
+and `f.energy = g.energy`, and nothing else. It does not compare
+fields, zero sets, or gauge transformations. Field-level gauge
+equivalence is GAP item G5. -/
 def GaugeEquiv (f g : AdmissibleField) : Prop :=
   f.degree = g.degree ∧ f.energy = g.energy
 
-/-- Statement 6, uniqueness half, at the level of summary data.
-Two Bogomolny solutions with the same degree have the same energy.
-The existence half is `TaubesStatement` below. It is a statement
-in this file, not a proof. -/
+/-- Statement 6, uniqueness half, in recorded summary form at
+the level of summary data. Two Bogomolny solutions with the same
+degree have the same energy. Here `GaugeEquiv` compares degree
+and energy only, so this theorem says nothing about uniqueness
+up to gauge for a given zero set. Field-level uniqueness up to
+gauge is GAP item G5. The existence half is `TaubesStatement`
+below. It is a statement in this file, not a proof. -/
 theorem summary_uniqueness (f g : AdmissibleField)
     (hf : IsBogomolnySolution f) (hg : IsBogomolnySolution g)
     (hdeg : f.degree = g.degree) : GaugeEquiv f g := by
@@ -147,17 +159,26 @@ theorem summary_uniqueness (f g : AdmissibleField)
   have eg := solution_energy g hg
   exact ⟨hdeg, by rw [ef, eg, hdeg]⟩
 
-/-- Statement 5, as a statement only. A degree-one Bogomolny
-solution exists in the admissible class. This file does not prove
-this statement. The smooth radial field behind it is GAP item G3. -/
+/-- Statement 5, recorded summary form, as a statement only. At
+the level of the summary numbers, this asks for a record in the
+admissible class with degree 1 and a vanishing square part. This
+is a recorded summary form at the level of the summary numbers,
+not a statement about a smooth radial field. The field-level
+content, a smooth radial degree-one vortex field, is the gap
+named in GAP item G3. This file does not prove this statement. -/
 def RadialDegreeOneExists : Prop :=
   ∃ f : AdmissibleField, f.degree = 1 ∧ IsBogomolnySolution f
 
-/-- Statement 6, existence half, as a statement only. For each
-total degree N, a Bogomolny solution of degree N exists in the
-admissible class. This file does not prove this statement.
-Taubes proved the field-level form in 1980. The field-level form,
-with a named zero set and multiplicities, is GAP item G4. -/
+/-- Statement 6, existence half, recorded summary form, as a
+statement only. At the level of the summary numbers, for each
+total degree N, counted as a zero-set count, this asks for a
+record in the admissible class with degree N and a vanishing
+square part. This is a recorded summary form at the level of
+the summary numbers, not a statement about a solution field.
+This file does not prove this statement. Taubes proved the
+field-level form in 1980. The field-level content, a smooth
+solution field with a named zero set and multiplicities, is
+the gap named in GAP item G4. -/
 def TaubesStatement : Prop :=
   ∀ N : ℕ, ∃ f : AdmissibleField, f.degree = (N : ℤ) ∧ IsBogomolnySolution f
 
